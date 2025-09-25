@@ -99,8 +99,35 @@ public class MusicOrganizer
         {
             System.out.println("error: could not find file!");
         }
+        
     
-    
+    }
+    public void playPlaylist() 
+    {
+        boolean isExisting = false;
+        int counter = 0;
+        String searchString = files.get(counter);
+        for (String filename : files) 
+        {
+            if (filename.contains(searchString)) 
+            {   
+                //player.playSample(searchString);
+                System.out.println(filename);
+                isExisting = true;
+            }
+            counter ++;
+            if  (counter < files.size()) {
+                
+                searchString = files.get(counter);
+            }
+            
+        }
+        
+        if (!isExisting) 
+        {
+            System.out.println("error: guess something is not working, idk what tho");
+        }
+        
     }
     /**
      * Start playing a file in the collection.
