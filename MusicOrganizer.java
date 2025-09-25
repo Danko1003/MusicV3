@@ -55,13 +55,23 @@ public class MusicOrganizer
     /**
      * Show a list of all the files in the collection.
      */
-    public void listAllFiles()
-    {
+    public void listWithIndex()
+    {   
+        int position = 0;
         for(String filename : files) {
-            System.out.println(filename);
+            System.out.println(position + ": " + filename);
+            position ++;
         }
     }
+    public void listAllFile() 
+    {
+        for (String filename : files) 
+        {
+            System.out.println(filename);
+        }   
     
+        
+    }
     /**
      * Remove a file from the collection.
      * @param index The index of the file to be removed.
@@ -72,7 +82,23 @@ public class MusicOrganizer
             files.remove(index);
         }
     }
-
+    public void listMatching(String searchString)
+    {
+        
+        for (String filename : files) 
+        {
+            if (filename.contains(searchString)) 
+            {
+                System.out.println(filename);
+            } else {
+                    
+            }        
+                
+                
+        }
+    
+    
+    }
     /**
      * Start playing a file in the collection.
      * Use stopPlaying() to stop it playing.
@@ -105,7 +131,8 @@ public class MusicOrganizer
             player.playSample(filename);
         }
     }
-
+    
+    
     /**
      * Determine whether the given index is valid for the collection.
      * Print an error message if it is not.
