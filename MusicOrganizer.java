@@ -84,17 +84,20 @@ public class MusicOrganizer
     }
     public void listMatching(String searchString)
     {
-        
+        boolean isMatching = false;
         for (String filename : files) 
-        {
+        {   
+            
             if (filename.contains(searchString)) 
             {
                 System.out.println(filename);
-            } else {
-                    
-            }        
-                
-                
+                isMatching = true;
+            }          
+        }
+        
+        if (!isMatching) 
+        {
+            System.out.println("error: could not find file!");
         }
     
     
