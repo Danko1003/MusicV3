@@ -102,16 +102,28 @@ public class MusicOrganizer
         
     
     }
-    public void playPlaylist() 
+    public void loadMusic() 
+    {
+        addFile("audio/Lisa Davies-Burning Man.mp3");
+        addFile("audio/Lisa Davies-Livid.mp3");
+        addFile("audio/Lisa Davies-Maverick.mp3");
+        addFile("audio/Rick Astley - Never Gonna Give You Up.mp3");
+        addFile("audio/Studio Lisa-Avant Guardian.mp3");
+        addFile("audio/Studio Lisa-The Falcon.mp3");
+        addFile("audio/AJR- OK ORCHESTRA.mp3");
+    }
+    
+    public void playPlaylist(String songAuthor) 
     {
         boolean isExisting = false;
         int counter = 0;
         String searchString = files.get(counter);
         for (String filename : files) 
         {
-            if (filename.contains(searchString)) 
+            if (filename.contains(songAuthor)) 
             {   
-                //player.playSample(searchString);
+                player.playSample(filename);
+                
                 System.out.println(filename);
                 isExisting = true;
             }
