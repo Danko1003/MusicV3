@@ -44,6 +44,9 @@ method prints a list of the collection.
 
 
 
-28-
+28-     
+ex:(private ArrayList<Track> trackList;)
+    [...]
+        for (Track track : trackList)
 
 
